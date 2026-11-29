@@ -53,9 +53,11 @@ The plural workflow (`check-*s`, `release-*ies`) takes a JSON list in `COMPONENT
 
 The [`terraform-s3-website`](https://github.com/slingshot-pipelines/terraform-s3-website) module does the deployment from Terraform:
 
-- Every file in the build output becomes an `aws_s3_object`, with a content type and a cache header. HTML files and `manifest.json` use `max-age=0, must-revalidate`; everything else uses a long-lived, immutable cache header.
+- When the contents of the build output change, the module runs `aws s3 sync` and then a CloudFront invalidation for `/*`. Unchanged builds do nothing. Files are not tracked as individual Terraform resources, so large sites don't bloat the state.
+- HTML files and `manifest.json` are uploaded with `max-age=0, must-revalidate`; everything else uses a long-lived, immutable cache header.
 - Files that are no longer in the build output are deleted from the bucket.
-- When the contents of the bucket change, the module runs a CloudFront invalidation for `/*`. Unchanged builds do not invalidate.
+
+The apply role needs access to the bucket (`s3:ListBucket`, `s3:PutObject`, `s3:DeleteObject`) and `cloudfront:CreateInvalidation`, and the runner needs the AWS CLI.
 
 ```hcl
 # <subpaths.infra>/units/site/terragrunt.hcl
