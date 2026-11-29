@@ -1,10 +1,10 @@
 ---
-sidebar_position: 0
+sidebar_position: 1
 ---
 
-# Components
+# Configuring components
 
-A component is a unit of a repository that the pipelines know how to check and deploy: a Lambda function, a Terragrunt infrastructure root, a library, and so on. A [project](../info-yml.md) can contain any number of components. Each one is described by its own file at `.components/<name>/info.yml`.
+A component is a unit of a repository that the pipelines know how to check and deploy: a Lambda function, a Terragrunt infrastructure root, a library, and so on. A [project](../concepts.md#projects) can contain any number of components. Each one is described by its own file at `.components/<name>/info.yml`.
 
 ## Example
 
@@ -45,7 +45,7 @@ The `type` determines which fields the component accepts and which workflows run
 
 ## Workflows
 
-Each type has check workflows, which run on pull requests for components that changed, and deploy or release workflows. Plural workflows (for example `check-lambdas`) take a JSON list in `COMPONENTS` and run the singular workflow for each. The workflows for each type are listed on its page, and their inputs and secrets are documented in the [workflows repository](https://github.com/slingshot-pipelines/workflows).
+Each type has check workflows, which run on pull requests for components that changed, and deploy or release workflows. The workflows for each type are listed on its page. See [Workflows & actions](../workflows-and-actions/index.md) for how to call them.
 
 ## Editor validation
 

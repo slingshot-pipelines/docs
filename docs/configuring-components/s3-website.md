@@ -32,7 +32,7 @@ The `v2` workflows require `subpaths`. A component without it is still valid aga
 | `subpaths.src` | with `subpaths` | Path to the website source code (relative to `path`) |
 | `subpaths.build` | with `subpaths` | Path for the built website files that the infrastructure uploads (relative to `path`) |
 | `subpaths.infra` | with `subpaths` | Path to the website infrastructure (relative to `path`), containing Terragrunt `units` and `stacks` |
-| `deployments` | no | Per-component [environments and sequence](../../deployments-and-environments.md) |
+| `deployments` | no | Per-component [environments and sequence](../concepts.md#deployments--environments) |
 
 `subpaths` is required by the `v2` workflows and is all or nothing: when present, `src`, `build` and `infra` are all required. No other fields are allowed. The schema is [`s3-website.schema.json`](https://github.com/slingshot-pipelines/jsonschemas/blob/main/schemas/component-types/v1/s3-website.schema.json).
 

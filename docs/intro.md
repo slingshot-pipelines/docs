@@ -11,7 +11,7 @@ slingshot-pipelines is a set of reusable **GitHub Actions workflows and actions*
 You describe *what* is in your repository (projects, components, environments) in small `info.yml` files, and the pipelines figure out *what changed*, *what to check*, and *where to deploy*.
 
 :::note[Status of these docs]
-These docs are a first draft. Parts of the reference are inferred from how real repositories consume slingshot-pipelines (see the [rx-refill-reminders example](./examples/rx-refill-reminders.md)) and are marked as such. If you find something that doesn't match the source, please open an issue or PR.
+These docs are a first draft. Parts of the reference are inferred from how real repositories consume slingshot-pipelines (see the [rx-refill-reminders example](./tutorials/rx-refill-reminders.md)) and are marked as such. If you find something that doesn't match the source, please open an issue or PR.
 :::
 
 ## The pieces
@@ -46,5 +46,7 @@ flowchart LR
 
 ## Where to go next
 
-- New here? Read [Concepts](./concepts/reference/info-yml.md), then [Quick start](./quick-start.md).
-- Want to see it in the wild? See the [rx-refill-reminders example](./examples/rx-refill-reminders.md).
+- New here? Read the [Quick start](./quick-start.md), then [Concepts](./concepts.md).
+- [Configuring components](./configuring-components/index.md): the fields and workflows for each component type.
+- [Workflows & actions](./workflows-and-actions/index.md): the reusable workflows and actions, and how to wire them up.
+- [Tutorials](./tutorials/index.md): step-by-step guides, including a [walkthrough of a real project](./tutorials/rx-refill-reminders.md).
