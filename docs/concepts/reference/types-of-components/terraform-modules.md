@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # terraform-modules
 
-A directory of reusable Terraform modules.
+A directory of reusable Terraform modules. For a repository with just one module, use [`terraform-module`](./terraform-module.md) instead.
 
 ## Definition
 
