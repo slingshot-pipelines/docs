@@ -38,11 +38,13 @@ type: terragrunt-infra
 path: infra
 ```
 
-The `type` decides which check and deploy workflows apply to the component. See [Types of components](./configuring-components/index.md) for every type and the fields it accepts, and [Concepts](./concepts.md#projects) for the project file.
+The `type` decides which check and deploy workflows apply to the component. For a step-by-step version, see [Set up components](./tutorials/set-up-components.md). See [Types of components](./configuring-components/index.md) for every type and the fields it accepts, and [Concepts](./concepts.md#projects) for the project file.
 
 ## 2. Create the GitHub workflows
 
 Add workflows to `.github/workflows/` that check pull requests and deploy when changes are merged. The pull request and merge workflows start with a `detect-changes` job, so only the components that changed are checked or deployed.
+
+For a step-by-step version, see [Set up your pipeline](./tutorials/set-up-your-pipeline.md).
 
 ### Pull request checks
 
