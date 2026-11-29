@@ -16,7 +16,13 @@ For the ideas behind these files, see [Concepts](../concepts.md).
 
 ## Before you start
 
-You need a repository with some content for the components to point at. This tutorial assumes this layout. The directories are the ones the components will reference by `path`:
+You need a repository with some content for the components to point at.
+
+:::tip[Your components will probably differ]
+The `infra` and `api` components here are examples. Your repository likely contains different kinds of components, with different fields. Use this tutorial for the overall shape, then look up each of your components in [Configuring components](../configuring-components/index.md). It has one page per type, listing the fields it requires and accepts, such as [`lambda`](../configuring-components/lambda.md), [`library`](../configuring-components/library.md), [`s3-website`](../configuring-components/s3-website.md) and [`terragrunt-infra`](../configuring-components/terragrunt-infra.md).
+:::
+
+The examples assume this layout. The directories are the ones the components will reference by `path`:
 
 ```text
 .
@@ -27,7 +33,7 @@ You need a repository with some content for the components to point at. This tut
     └── infra/
 ```
 
-If your repository looks different, change the `path` values below to match. You can also start with only one of the two components.
+If your repository looks different, change the `path` values below to match, and pick the [component types](../configuring-components/index.md#types-of-components) that fit what you have. You can also start with only one component.
 
 ## 1. Create the `.components` directory
 
@@ -80,6 +86,8 @@ The `deployments` block is all or nothing: when it is present, both `environment
 
 ## 3. Add the infrastructure component
 
+This is the [`terragrunt-infra`](../configuring-components/terragrunt-infra.md) type. For a different kind of component, find its type in [Configuring components](../configuring-components/index.md#types-of-components) and follow its **Definition** and **Fields** sections instead.
+
 Create `.components/infra/info.yml`:
 
 ```yaml
@@ -102,7 +110,7 @@ Three fields are common to every component:
 
 ## 4. Add the lambda component
 
-A `lambda` component needs more than the common fields. Create `.components/api/info.yml`:
+The [`lambda`](../configuring-components/lambda.md) type needs more than the common fields. Types differ like this, so always check the page for yours. Create `.components/api/info.yml`:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/slingshot-pipelines/jsonschemas/main/schemas/component/v1/component.schema.json
@@ -120,7 +128,7 @@ subpaths:
 - `source-language` is `go` or `node`.
 - `subpaths` says where things are inside the component's `path`: the source (`src`), the compiled output (`build`) and the Lambda's infrastructure (`infra`). All three are required.
 
-Each component type accepts its own set of fields, and anything else is rejected. The [page for each type](../configuring-components/index.md#types-of-components) lists them. The same page lists the other types you may need, such as `library`, `s3-website` and `github-action`.
+Each component type accepts its own set of fields, and anything else is rejected. The [page for each type](../configuring-components/index.md#types-of-components) lists them, including the other types you may need, such as [`library`](../configuring-components/library.md), [`s3-website`](../configuring-components/s3-website.md) and [`github-action`](../configuring-components/github-action.md). The shared fields are in [Common fields](../configuring-components/index.md#common-fields).
 
 Two optional fields are available on some types:
 
