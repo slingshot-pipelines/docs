@@ -32,7 +32,7 @@ No other fields are allowed. The schema is [`terraform-module.schema.json`](http
 
 | Stage | Workflow | Inputs |
 |-------|----------|--------|
-| Check | [`check-terraform-module`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-terraform-module.yml) | `COMPONENT`, `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION` |
+| Check | [`check-terraform-module`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-terraform-module.yml) | `COMPONENT`, `TERRAFORM_VERSION` (optional), `TERRAGRUNT_VERSION` (optional) |
 | Release | [`release-terraform-module`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/release-terraform-module.yml) | `COMPONENT` |
 
 When files under `path` change (any file in the repository, if `path` is omitted), the release workflow tags the module with the next patch version, plus floating major and minor tags (for example `v1` and `v1.2`). There are no plural versions of these workflows, because a component holds one module.

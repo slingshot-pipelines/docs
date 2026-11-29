@@ -43,7 +43,7 @@ The `parse-sequence` action takes the component and the `PREVIOUS_ENVIRONMENT` (
 
 ## 4. Deploy the tag
 
-Call the reusable `deploy-<type>` workflow with `COMPONENT`, `ENVIRONMENT` and `TAG`, plus the inputs that type needs (for Terragrunt types, `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION`). Each [component type](../configuring-components/index.md) lists its inputs.
+Call the reusable `deploy-<type>` workflow with `COMPONENT`, `ENVIRONMENT` and `TAG`, plus the inputs that type needs (for Terragrunt types, optionally `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION`, which default to `latest`). Each [component type](../configuring-components/index.md) lists its inputs.
 
 ## 5. Continue or finish
 
