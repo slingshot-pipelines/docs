@@ -39,6 +39,7 @@ The `type` determines which fields the component accepts and which workflows run
 | [`lambda`](./lambda.md) | An AWS Lambda function |
 | [`library`](./library.md) | A Go or Node library released by tagging |
 | [`s3-website`](./s3-website.md) | A static website deployed to S3 |
+| [`terraform-module`](./terraform-module.md) | A single reusable Terraform module |
 | [`terraform-modules`](./terraform-modules.md) | Reusable Terraform modules |
 | [`terragrunt-infra`](./terragrunt-infra.md) | Terragrunt/Terraform infrastructure |
 
