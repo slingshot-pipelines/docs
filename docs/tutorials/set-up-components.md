@@ -156,15 +156,6 @@ jsonschema validate /tmp/component-schema/component.schema.json .components/api/
 
 You do not need to run these by hand in future: the pipeline you build in the next tutorial runs the same validation on every pull request.
 
-## Common mistakes
-
-| Symptom | Likely cause |
-|---------|--------------|
-| A component is never checked or deployed | Its `info.yml` is not at `.components/<name>/info.yml`, or its `path` is not the directory that changed |
-| Validation fails on a field you added | The type does not accept that field. The schema rejects unknown fields |
-| Validation fails on `deployments` | Either `environments` or `sequence` is missing. Both are required |
-| A deploy to an environment fails to find its stack | The environment name has no matching stack in the component. The name must match exactly |
-
 ## Next steps
 
 Commit the `.components` directory. Nothing happens yet, because no workflows use it. Continue with [Set up your pipeline](./set-up-your-pipeline.md).
