@@ -20,7 +20,7 @@ subpaths:
   infra: infra
 ```
 
-`subpaths` is optional. A component with only `component`, `type` and `path` is still valid and keeps the [original behavior](#without-subpaths).
+The `v2` workflows require `subpaths`. A component without it is still valid against the schema and keeps working with the `v1` workflows, see [migrating from v1](#migrating-from-v1).
 
 ## Fields
 
@@ -30,39 +30,57 @@ subpaths:
 | `type` | yes | `s3-website` |
 | `path` | yes | Directory containing the component |
 | `subpaths.src` | with `subpaths` | Path to the website source code (relative to `path`) |
-| `subpaths.build` | with `subpaths` | Path for the built website files that are uploaded (relative to `path`) |
+| `subpaths.build` | with `subpaths` | Path for the built website files that the infrastructure uploads (relative to `path`) |
 | `subpaths.infra` | with `subpaths` | Path to the website infrastructure (relative to `path`), containing Terragrunt `units` and `stacks` |
 | `deployments` | no | Per-component [environments and sequence](../../deployments-and-environments.md) |
 
-`subpaths` is all or nothing: when present, `src`, `build` and `infra` are all required. No other fields are allowed. The schema is [`s3-website.schema.json`](https://github.com/slingshot-pipelines/jsonschemas/blob/main/schemas/component-types/v1/s3-website.schema.json).
+`subpaths` is required by the `v2` workflows and is all or nothing: when present, `src`, `build` and `infra` are all required. No other fields are allowed. The schema is [`s3-website.schema.json`](https://github.com/slingshot-pipelines/jsonschemas/blob/main/schemas/component-types/v1/s3-website.schema.json).
 
 ## Workflows
 
 | Stage | Workflow | Inputs |
 |-------|----------|--------|
-| Check | [`check-s3-website`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-s3-website.yml), [`check-s3-websites`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-s3-websites.yml) | `COMPONENT`, `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION` (required with `subpaths`) |
-| Deploy | [`deploy-s3-website`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/deploy-s3-website.yml) | `COMPONENT`, `ENVIRONMENT`, `TAG`, `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION` (required with `subpaths`), `SLACK_CHANNEL` (optional) |
+| Check | [`check-s3-website`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-s3-website.yml), [`check-s3-websites`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-s3-websites.yml) | `COMPONENT`, `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION` |
+| Deploy | [`deploy-s3-website`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/deploy-s3-website.yml) | `COMPONENT`, `ENVIRONMENT`, `TAG`, `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION`, `SLACK_CHANNEL` (optional) |
 
 The plural workflow (`check-*s`, `release-*ies`) takes a JSON list in `COMPONENTS` and runs the singular workflow for each. Workflow inputs and secrets are documented in the [workflows repository](https://github.com/slingshot-pipelines/workflows).
 
 ## How it works
 
-**Check.** The workflow installs dependencies in the source directory and runs `make lint` and `make unit-test` when the component's Makefile defines those targets, then builds the site. With `subpaths`, the build output is cached and the Terragrunt infrastructure in `subpaths.infra` is linted and planned with that output available.
+**Check.** The workflow installs dependencies in the source directory and runs `make lint` and `make unit-test` when the component's Makefile defines those targets, then builds the site with `make build`. The build output is cached, and the Terragrunt infrastructure in `subpaths.infra` is linted and planned with that output available.
 
-**Deploy.** The workflow checks out the tag, builds the site with `make build` and caches the build output. With `subpaths`, it then applies the Terragrunt stacks in `subpaths.infra/stacks` for the environment. Finally it syncs the build output to the S3 bucket and invalidates the CloudFront cache. Static assets are uploaded with a long-lived cache header. HTML files and `manifest.json` are uploaded with `max-age=0, must-revalidate`.
+**Deploy.** The workflow checks out the tag, builds the site with `make build`, caches the build output and applies the Terragrunt stacks in `subpaths.infra/stacks` for the environment, with the build output restored for Terraform to read. Nothing else deploys the site, like a [`lambda`](./lambda.md), so the files can never be uploaded before the bucket exists.
 
-The upload target and build variables for each environment come from `deployments/<environment>/deployment.yml` in the component directory:
+The [`terraform-s3-website`](https://github.com/slingshot-pipelines/terraform-s3-website) module does the deployment from Terraform:
+
+- Every file in the build output becomes an `aws_s3_object`, with a content type and a cache header. HTML files and `manifest.json` use `max-age=0, must-revalidate`; everything else uses a long-lived, immutable cache header.
+- Files that are no longer in the build output are deleted from the bucket.
+- When the contents of the bucket change, the module runs a CloudFront invalidation for `/*`. Unchanged builds do not invalidate.
+
+```hcl
+# <subpaths.infra>/units/site/terragrunt.hcl
+terraform {
+  source = "git::https://github.com/slingshot-pipelines/terraform-s3-website.git?ref=v1.0.0"
+}
+
+inputs = {
+  name       = "my-site"
+  build_path = "${get_repo_root()}/site/dist" # the component's subpaths.build
+}
+```
+
+The build variables for each environment come from `deployments/<environment>/deployment.yml` in the component directory. The role used to apply the infrastructure comes from the stack's `stack.yml`, as for any other Terragrunt stack.
 
 ```yaml
-assume-role-arn: arn:aws:iam::123456789012:role/deploy-site
-s3-bucket: my-site-bucket
-cf-distribution: E1234567890ABC
 env:            # optional; exported as environment variables for `make build`
   API_URL: https://api.example.com
 ```
 
-`assume-role-arn`, `s3-bucket` and `cf-distribution` are required.
+### Migrating from v1
 
-### Without subpaths
+The `v1` workflows uploaded the build output with the AWS CLI after applying the infrastructure, and read `assume-role-arn`, `s3-bucket` and `cf-distribution` from `deployment.yml`. To move to `v2`:
 
-When `subpaths` is omitted, the source is the component `path`, the build output is `dist` inside it, and no infrastructure is checked or applied. The bucket and distribution must already exist and be named in `deployment.yml`.
+1. Declare `subpaths` (`src`, `build`, `infra`) on the component.
+2. Manage the bucket and distribution with the `terraform-s3-website` module, passing the build output as `build_path`.
+3. Remove `assume-role-arn`, `s3-bucket` and `cf-distribution` from `deployment.yml`; only `env` is still read.
+4. Switch the check and deploy workflows to their `v2` tags.
