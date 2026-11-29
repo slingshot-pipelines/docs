@@ -288,7 +288,7 @@ For another component type, copy this workflow and change the `<type>` in the fi
 
 ### Configure the repository
 
-- Repository **variables**: `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION`
+- Repository **variables** (optional): `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION`. Set them to pin the tool versions. The workflows use `latest` when the inputs are omitted, so if you don't pin versions, remove the two `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION` lines from the `with:` blocks above.
 - Repository **secrets**: `WRITER_APP_CLIENT_ID`, `WRITER_APP_PRIVATE_KEY`
 - Branch protection: require the `pr-ready` check on `main`
 
