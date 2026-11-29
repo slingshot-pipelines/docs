@@ -38,7 +38,7 @@ type: terragrunt-infra
 path: infra
 ```
 
-The `type` decides which check and deploy workflows apply to the component. See [Types of components](./concepts/reference/types-of-components/index.md) for every type and the fields it accepts, and the [info.yml reference](./concepts/reference/info-yml.md) for the project and component files.
+The `type` decides which check and deploy workflows apply to the component. See [Types of components](./configuring-components/index.md) for every type and the fields it accepts, and [Concepts](./concepts.md#projects) for the project file.
 
 ## 2. Create the GitHub workflows
 
@@ -284,7 +284,7 @@ jobs:
 ```
 
 
-For another component type, copy this workflow and change the `<type>` in the file name, the `name`, the event names and the reusable workflow, for example `deploy-lambda.yml@deploy-lambda/v1`. The inputs differ by type, so see each [component type](./concepts/reference/types-of-components/index.md) for the workflows it uses and their inputs. See [Deployments & Environments](./concepts/deployments-and-environments.md) for how a sequence runs.
+For another component type, copy this workflow and change the `<type>` in the file name, the `name`, the event names and the reusable workflow, for example `deploy-lambda.yml@deploy-lambda/v1`. The inputs differ by type, so see each [component type](./configuring-components/index.md) for the workflows it uses and their inputs. See [Concepts](./concepts.md#deployments--environments) for how a sequence runs and [Writing a deploy workflow](./workflows-and-actions/deploy-workflows.md) for what the workflow does.
 
 ### Configure the repository
 
@@ -292,10 +292,10 @@ For another component type, copy this workflow and change the `<type>` in the fi
 - Repository **secrets**: `WRITER_APP_CLIENT_ID`, `WRITER_APP_PRIVATE_KEY`
 - Branch protection: require the `pr-ready` check on `main`
 
-If your organization keeps a template repository with these files in place, generating new repositories from it skips steps 1 and 2. See [the example](./examples/rx-refill-reminders.md#new-repositories-from-a-template).
+If your organization keeps a template repository with these files in place, generating new repositories from it skips steps 1 and 2. See [the example](./tutorials/rx-refill-reminders.md#new-repositories-from-a-template).
 
 ## 3. Add content
 
 Add the component's files under the `path` you declared, and open a pull request. The workflows detect the change and run the checks for that component.
 
-A step-by-step tutorial is planned for this section.
+See the [tutorials](./tutorials/index.md) for next steps.

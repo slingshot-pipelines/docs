@@ -86,7 +86,8 @@ const config: Config = {
           items: [
             {label: 'Introduction', to: '/'},
             {label: 'Quick start', to: '/quick-start'},
-            {label: 'Example: rx-refill-reminders', to: '/examples/rx-refill-reminders'},
+            {label: 'Concepts', to: '/concepts'},
+            {label: 'Tutorials', to: '/tutorials'},
           ],
         },
         {

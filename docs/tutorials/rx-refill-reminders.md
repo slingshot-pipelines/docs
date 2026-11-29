@@ -1,8 +1,8 @@
 ---
-sidebar_position: 1
+sidebar_position: 3
 ---
 
-# Example: rx-refill-reminders
+# Walkthrough: rx-refill-reminders
 
 The [rx-refill-reminders](https://github.com/rx-refill-reminders) organization uses slingshot-pipelines across its repositories. Snippets below are trimmed from the real files.
 
