@@ -8,7 +8,7 @@ Starts the [deployment sequence](../../../concepts.md#how-a-sequence-runs) for a
 
 Set `release: false` on the component to tag without publishing a release. The optional `WRITER_APP_CLIENT_ID` and `WRITER_APP_PRIVATE_KEY` secrets are used to create an app token for tagging and dispatching, falling back to the default token.
 
-The per-environment deploy workflow that receives the event is your own: see [Writing a deploy workflow](../../deploy-workflows.md).
+The per-environment deploy workflow that receives the event is your own: see the [Quick start](../../../quick-start.md#deploy-a-component-type) for a complete example.
 
 Definition: [`deploy-sequence-start.yml`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/deploy-sequence-start.yml). Reference it as:
 

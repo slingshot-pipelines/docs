@@ -115,7 +115,7 @@ A few things to know:
 
 If any deployment fails, the sequence stops there: no event is dispatched for the next environment and the prerelease is not promoted. Deploy workflows run against the release tag, not the branch head, so every environment gets exactly the same revision.
 
-The per-environment deploy workflow is yours to write, one file per component type. See [Writing a deploy workflow](./workflows-and-actions/deploy-workflows.md).
+The per-environment deploy workflow is yours to write, one file per component type.
 
 ### Manual deploys
 

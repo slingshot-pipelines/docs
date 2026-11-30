@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Deployment
 
-Deployment workflows deploy components to environments. They run once per environment, from your own deploy workflow: see [Writing a deploy workflow](../../deploy-workflows.md). Releasing new versions is covered by the [Release](../release/index.md) workflows, and shared building blocks such as `terragrunt-apply` are under [Other](../other/index.md).
+Deployment workflows deploy components to environments. They run once per environment, from your own deploy workflow: see the [Quick start](../../../quick-start.md#deploy-a-component-type). Releasing new versions is covered by the [Release](../release/index.md) workflows, and shared building blocks such as `terragrunt-apply` are under [Other](../other/index.md).
 
 | Workflow | Component type | What it does |
 |---|---|---|

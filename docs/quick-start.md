@@ -286,7 +286,7 @@ jobs:
 ```
 
 
-For another component type, copy this workflow and change the `<type>` in the file name, the `name`, the event names and the reusable workflow, for example `deploy-lambda.yml@deploy-lambda/v1`. The inputs differ by type, so see each [component type](./configuring-components/index.md) for the workflows it uses and their inputs. See [Concepts](./concepts.md#deployments--environments) for how a sequence runs and [Writing a deploy workflow](./workflows-and-actions/deploy-workflows.md) for what the workflow does.
+For another component type, copy this workflow and change the `<type>` in the file name, the `name`, the event names and the reusable workflow, for example `deploy-lambda.yml@deploy-lambda/v1`. The inputs differ by type, so see each [component type](./configuring-components/index.md) for the workflows it uses and their inputs. See [Concepts](./concepts.md#deployments--environments) for how a sequence runs.
 
 ### Configure the repository
 

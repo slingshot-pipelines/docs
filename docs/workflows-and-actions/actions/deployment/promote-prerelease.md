@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # promote-prerelease
 
-Promotes a prerelease to a release. Call it after the last environment in the sequence has been deployed, as the final step of a [deploy workflow](../../deploy-workflows.md#5-continue-or-finish).
+Promotes a prerelease to a release. Call it after the last environment in the sequence has been deployed, as the final step of a deploy workflow.
 
 Reference it as:
 

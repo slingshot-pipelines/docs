@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Deployment
 
-The actions a [deploy workflow](../../deploy-workflows.md) is built from.
+The actions a deploy workflow is built from.
 
 | Action | Version | What it does |
 |---|---|---|
