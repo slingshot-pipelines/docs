@@ -1,0 +1,8 @@
+{
+  "label": "Pipeline",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "workflows-and-actions/actions/pipeline/index"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Terraform & Terragrunt",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "workflows-and-actions/actions/terraform-terragrunt/index"
+  }
+}
