@@ -30,7 +30,7 @@ No other fields are allowed. The schema is [`terraform-modules.schema.json`](htt
 
 | Stage | Workflow | Inputs |
 |-------|----------|--------|
-| Check | [`check-terraform-modules`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-terraform-modules.yml) | `COMPONENT`, `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION` |
+| Check | [`check-terraform-modules`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-terraform-modules.yml) | `COMPONENT`, `TERRAFORM_VERSION` (optional), `TERRAGRUNT_VERSION` (optional) |
 | Release | [`release-terraform-modules`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/release-terraform-modules.yml) | `COMPONENT`, `ALL` (default `false`) |
 
 Workflow inputs and secrets are documented in the [workflows repository](https://github.com/slingshot-pipelines/workflows).

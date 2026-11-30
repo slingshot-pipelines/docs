@@ -38,11 +38,13 @@ type: terragrunt-infra
 path: infra
 ```
 
-The `type` decides which check and deploy workflows apply to the component. See [Types of components](./configuring-components/index.md) for every type and the fields it accepts, and [Concepts](./concepts.md#projects) for the project file.
+The `type` decides which check and deploy workflows apply to the component. For a step-by-step version, see [Set up components](./tutorials/set-up-components.md). See [Types of components](./configuring-components/index.md) for every type and the fields it accepts, and [Concepts](./concepts.md#projects) for the project file.
 
 ## 2. Create the GitHub workflows
 
 Add workflows to `.github/workflows/` that check pull requests and deploy when changes are merged. The pull request and merge workflows start with a `detect-changes` job, so only the components that changed are checked or deployed.
+
+For a step-by-step version, see [Set up your pipeline](./tutorials/set-up-your-pipeline.md).
 
 ### Pull request checks
 
@@ -288,7 +290,7 @@ For another component type, copy this workflow and change the `<type>` in the fi
 
 ### Configure the repository
 
-- Repository **variables**: `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION`
+- Repository **variables** (optional): `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION`. Set them to pin the tool versions. The workflows use `latest` when the inputs are omitted, so if you don't pin versions, remove the two `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION` lines from the `with:` blocks above.
 - Repository **secrets**: `WRITER_APP_CLIENT_ID`, `WRITER_APP_PRIVATE_KEY`
 - Optional **secrets** for `terragrunt-infra` components: `READER_APP_CLIENT_ID` and `READER_APP_PRIVATE_KEY` (read private modules), `TERRAFORM_GITHUB_APP_ID`, `TERRAFORM_GITHUB_APP_INSTALLATION_ID` and `TERRAFORM_GITHUB_APP_PRIVATE_KEY` ([GitHub provider access](./configuring-components/terragrunt-infra.md#using-the-github-provider))
 - Branch protection: require the `pr-ready` check on `main`
