@@ -2,7 +2,7 @@
 sidebar_position: 7
 ---
 
-# release-library
+# release-library / release-libraries
 
 Tags and releases a library component using semantic versioning. It reads the component's `tag-prefix` from its metadata, computes the next patch version from the existing git tags, creates and pushes the tag and publishes a GitHub release. Run it after changes are merged to the default branch.
 

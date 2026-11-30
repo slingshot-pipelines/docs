@@ -14,7 +14,7 @@ Deployment workflows deploy components to environments and release them. The dep
 | [`deploy-terragrunt-infra`](./deploy-terragrunt-infra.md) | [`terragrunt-infra`](../../../configuring-components/terragrunt-infra.md) | Applies a component's Terragrunt infrastructure changes for an environment. |
 | [`terragrunt-apply`](./terragrunt-apply.md) | n/a | Applies Terragrunt infrastructure changes for a set of stacks in parallel. |
 | [`terragrunt-unlock`](./terragrunt-unlock.md) | n/a | Manually removes a stuck Terragrunt state lock for a stack and unit. |
-| [`release-library`](./release-library.md) / `release-libraries` | [`library`](../../../configuring-components/library.md) | Tags and releases a library component using semantic versioning. |
+| [`release-library / release-libraries`](./release-library.md) | [`library`](../../../configuring-components/library.md) | Tags and releases a library component using semantic versioning. |
 | [`release-terraform-module`](./release-terraform-module.md) | [`terraform-module`](../../../configuring-components/terraform-module.md) | Tags and releases a single Terraform module component. |
 | [`release-terraform-modules`](./release-terraform-modules.md) | [`terraform-modules`](../../../configuring-components/terraform-modules.md) | Tags and releases the changed Terraform modules of a component. |
 | [`tag-and-release`](./tag-and-release.md) | n/a | Creates a semver git tag and a GitHub release. |

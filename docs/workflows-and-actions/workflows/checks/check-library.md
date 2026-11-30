@@ -2,7 +2,7 @@
 sidebar_position: 6
 ---
 
-# check-library
+# check-library / check-libraries
 
 Runs CI checks for a library component: lints the source and runs unit tests. It resolves the component's path and language from its `.components` metadata, sets up the matching toolchain, and fails if linting produces uncommitted changes.
 
