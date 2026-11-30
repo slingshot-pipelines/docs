@@ -22,7 +22,7 @@ Workflows are versioned per workflow with `<name>/v<major>` tags. Plural workflo
 
 ## Guidelines
 
-- When a component type or workflow is added or changed upstream, update `docs/configuring-components/`, `docs/concepts.md` (project file and deployments) and `docs/workflows-and-actions/` to match.
+- When a component type or workflow is added or changed upstream, update `docs/configuring-components/`, `docs/concepts.md` (project file and deployments) and `docs/workflows-and-actions/` to match. Keep one page per workflow in `docs/workflows-and-actions/workflows/checks/` or `deployment/`, with a singular workflow and its plural form on the same page. Keep one page per action in `docs/workflows-and-actions/actions/`.
 - Keep one page per component type in `docs/configuring-components/`.
 - Do not mark content as "Inferred" if it can be checked against the two repositories above. Check it instead.
 

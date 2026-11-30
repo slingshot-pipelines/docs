@@ -8,14 +8,14 @@ slingshot-pipelines ships two kinds of building block:
 
 | Kind | What it is | Called with | Repository |
 |------|------------|-------------|------------|
-| [Reusable workflows](./workflows.md) | Whole jobs or pipelines: check a component, deploy it, release it | `uses:` on a **job** | [`slingshot-pipelines/workflows`](https://github.com/slingshot-pipelines/workflows) |
-| [Actions](./actions.md) | Small steps: detect changes, parse a deployment sequence, gate a pull request | `uses:` on a **step** | `slingshot-pipelines/action-*` |
+| [Workflows](./workflows/index.md) | Whole jobs or pipelines: [check](./workflows/checks/index.md) a component, [deploy](./workflows/deployment/index.md) it, release it | `uses:` on a **job** | [`slingshot-pipelines/workflows`](https://github.com/slingshot-pipelines/workflows) |
+| [Actions](./actions/index.md) | Small steps: detect changes, parse a deployment sequence, gate a pull request | `uses:` on a **step** | `slingshot-pipelines/action-*` |
 
 Your repository's own workflows, in `.github/workflows/`, are the glue: they decide *when* things run and wire the outputs of one into the inputs of the next. The [Quick start](../quick-start.md) has complete examples, and [Writing a deploy workflow](./deploy-workflows.md) explains the one you have to write per component type.
 
 ## Referencing a workflow
 
-Reusable workflows are versioned **per workflow**, with a tag named `<workflow>/v<major>`:
+Workflows are versioned **per workflow**, with a tag named `<workflow>/v<major>`:
 
 ```yaml
 uses: slingshot-pipelines/workflows/.github/workflows/check-lambda.yml@check-lambda/v0
