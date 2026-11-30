@@ -292,6 +292,7 @@ For another component type, copy this workflow and change the `<type>` in the fi
 
 - Repository **variables** (optional): `TERRAFORM_VERSION`, `TERRAGRUNT_VERSION`. Set them to pin the tool versions. The workflows use `latest` when the inputs are omitted, so if you don't pin versions, remove the two `TERRAFORM_VERSION` and `TERRAGRUNT_VERSION` lines from the `with:` blocks above.
 - Repository **secrets**: `WRITER_APP_CLIENT_ID`, `WRITER_APP_PRIVATE_KEY`
+- Optional **secrets** for `terragrunt-infra` components: `READER_APP_CLIENT_ID` and `READER_APP_PRIVATE_KEY` (read private modules), `TERRAFORM_GITHUB_APP_ID`, `TERRAFORM_GITHUB_APP_INSTALLATION_ID` and `TERRAFORM_GITHUB_APP_PRIVATE_KEY` ([GitHub provider access](./configuring-components/terragrunt-infra.md#using-the-github-provider))
 - Branch protection: require the `pr-ready` check on `main`
 
 If your organization keeps a template repository with these files in place, generating new repositories from it skips steps 1 and 2. See [the example](./tutorials/rx-refill-reminders.md#new-repositories-from-a-template).
