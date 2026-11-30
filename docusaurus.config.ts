@@ -3,7 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'slingshot-pipelines',
+  title: 'Slingshot Pipelines',
   tagline: 'Component-aware CI/CD for GitHub Actions',
   favicon: 'img/logo.svg',
 
@@ -59,9 +59,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'slingshot-pipelines',
+      title: 'Slingshot Pipelines',
       logo: {
-        alt: 'slingshot-pipelines logo',
+        alt: 'Slingshot Pipelines logo',
         src: 'img/logo.svg',
       },
       items: [
@@ -98,7 +98,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} slingshot-pipelines. Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Slingshot Pipelines. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
