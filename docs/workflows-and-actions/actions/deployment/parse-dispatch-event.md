@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # parse-dispatch-event
 
-Reads the `client_payload` of a deploy `repository_dispatch` event, which carries `component`, `component-type`, `environment` and `tag`. It is the second step of a [deploy workflow](../../deploy-workflows.md#2-read-the-payload).
+Reads the `client_payload` of a deploy `repository_dispatch` event, which carries `component`, `component-type`, `environment` and `tag`. It is the second step of a deploy workflow.
 
 Reference it as:
 

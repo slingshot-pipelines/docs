@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # parse-sequence
 
-Works out where a component is in its [deployment sequence](../../../concepts.md#how-a-sequence-runs): whether it is finished, and which environment comes next. See [Writing a deploy workflow](../../deploy-workflows.md#3-work-out-where-the-sequence-is).
+Works out where a component is in its [deployment sequence](../../../concepts.md#how-a-sequence-runs): whether it is finished, and which environment comes next.
 
 Reference it as:
 

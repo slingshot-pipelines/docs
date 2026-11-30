@@ -323,7 +323,7 @@ Everything else, including the `with:` inputs, stays the same, because `deploy-l
     secrets: inherit
 ```
 
-The event types must match the environments in `.components/info.yml`. If you later add an environment to the sequence, add its event to every deploy workflow, or the sequence stops before it. See [Add an environment](./add-an-environment.md). For a line-by-line explanation of this file, see [Writing a deploy workflow](../workflows-and-actions/deploy-workflows.md).
+The event types must match the environments in `.components/info.yml`. If you later add an environment to the sequence, add its event to every deploy workflow, or the sequence stops before it. See [Add an environment](./add-an-environment.md).
 
 ## 5. Require the `pr-ready` check
 

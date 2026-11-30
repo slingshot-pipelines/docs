@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # deploy-terragrunt-infra
 
-Applies a component's Terragrunt infrastructure changes for an environment. It detects which stacks changed (or applies all of them when `ALL` is set), then runs [`terragrunt-apply`](./terragrunt-apply.md) on each affected stack in parallel. Optionally restores a build cache, so pre-built artifacts such as Lambda binaries are available during apply.
+Applies a component's Terragrunt infrastructure changes for an environment. It detects which stacks changed (or applies all of them when `ALL` is set), then runs [`terragrunt-apply`](../other/terragrunt-apply.md) on each affected stack in parallel. Optionally restores a build cache, so pre-built artifacts such as Lambda binaries are available during apply.
 
 Used for [`terragrunt-infra`](../../../configuring-components/terragrunt-infra.md) components.
 

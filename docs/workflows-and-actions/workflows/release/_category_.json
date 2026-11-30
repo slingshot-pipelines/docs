@@ -1,0 +1,8 @@
+{
+  "label": "Release",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "workflows-and-actions/workflows/release/index"
+  }
+}
