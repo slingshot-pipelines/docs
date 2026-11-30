@@ -1,12 +1,12 @@
 ---
-sidebar_position: 5
+sidebar_position: 2
 ---
 
 # terragrunt-apply
 
 Applies Terragrunt infrastructure changes for a set of stacks in parallel. For each stack it assumes the AWS role defined in `stack.yml`, optionally restores a build cache and runs `terragrunt stack run apply`.
 
-This is a building block, called by [`deploy-terragrunt-infra`](./deploy-terragrunt-infra.md) rather than directly. The apply job sets its GitHub [`environment`](https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment) to the `STACK` input, so protection rules and environment secrets apply, and the AWS OIDC `sub` claim becomes `repo:<owner>/<repo>:environment:<STACK>`.
+This is a building block, called by [`deploy-terragrunt-infra`](../deployment/deploy-terragrunt-infra.md) rather than directly. The apply job sets its GitHub [`environment`](https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment) to the `STACK` input, so protection rules and environment secrets apply, and the AWS OIDC `sub` claim becomes `repo:<owner>/<repo>:environment:<STACK>`.
 
 Definition: [`terragrunt-apply.yml`](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/terragrunt-apply.yml). Reference it as:
 
