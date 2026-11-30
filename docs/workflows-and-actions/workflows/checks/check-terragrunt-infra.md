@@ -2,7 +2,7 @@
 sidebar_position: 10
 ---
 
-# check-terragrunt-infra(s)
+# check-terragrunt-infra / check-terragrunt-infras
 
 Validates a component's Terragrunt infrastructure on pull requests. It detects which stacks changed (or checks all of them when `ALL` is set), lints the Terraform and Terragrunt code, then runs [`terragrunt-plan`](./terragrunt-plan.md) on each affected stack and posts the plan to the pull request. Optionally restores a build cache, so artifacts such as Lambda builds are available during planning.
 

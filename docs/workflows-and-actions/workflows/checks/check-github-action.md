@@ -2,7 +2,7 @@
 sidebar_position: 3
 ---
 
-# check-github-action(s)
+# check-github-action / check-github-actions
 
 Lints and tests a GitHub Action component. When `GENERATE_DOCS` is true (the default), it also regenerates the action's documentation and commits any changes.
 

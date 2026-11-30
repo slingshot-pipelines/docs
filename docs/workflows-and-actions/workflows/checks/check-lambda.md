@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# check-lambda(s)
+# check-lambda / check-lambdas
 
 Runs the full CI pipeline for a Lambda component: lints the source, runs unit tests, builds the executable and caches the build output for downstream jobs. It then delegates to [`check-terragrunt-infra`](./check-terragrunt-infra.md) to lint and plan the component's infrastructure, so both the application code and the infrastructure are validated before deployment.
 

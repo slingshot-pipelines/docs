@@ -2,7 +2,7 @@
 sidebar_position: 7
 ---
 
-# check-s3-website(s)
+# check-s3-website / check-s3-websites
 
 Runs CI checks for a static website component destined for S3 and CloudFront. It installs Node.js dependencies, runs `make lint` and `make unit-test` if those targets exist, then builds the site with `make build`.
 
