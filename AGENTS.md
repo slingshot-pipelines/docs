@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is the documentation site for slingshot-pipelines (Docusaurus, content in `docs/`). The behaviour it documents is defined in two other repositories. Read them before writing or changing docs, rather than inferring behaviour from examples.
+This repository is the documentation site for Slingshot Pipelines (Docusaurus, content in `docs/`). The behaviour it documents is defined in two other repositories. Read them before writing or changing docs, rather than inferring behaviour from examples.
 
 ## Sources of truth
 

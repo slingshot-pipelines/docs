@@ -1,6 +1,6 @@
 # docs
 
-GitHub Pages site with documentation for slingshot-pipelines, built with [Docusaurus](https://docusaurus.io).
+GitHub Pages site with documentation for Slingshot Pipelines, built with [Docusaurus](https://docusaurus.io).
 
 ```bash
 npm install
