@@ -1,0 +1,8 @@
+{
+  "label": "Workflows",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "workflows-and-actions/workflows/index"
+  }
+}

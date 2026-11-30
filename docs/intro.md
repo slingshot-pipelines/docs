@@ -20,7 +20,7 @@ These docs are a first draft. Parts of the reference are inferred from how real 
 |-------|------------|----------------|
 | **Project** | The repository as a whole, plus its environments and deployment order | `.components/info.yml` |
 | **Component** | A deployable or checkable unit inside the project (e.g. a Terragrunt infrastructure root) | `.components/<name>/info.yml` |
-| **Reusable workflows** | Full pipelines (check, deploy, ...) that your workflows call with `uses:` | `slingshot-pipelines/workflows` |
+| **Workflows** | Full pipelines (check, deploy, ...) that your workflows call with `uses:` | `slingshot-pipelines/workflows` |
 | **Actions** | Small building blocks (detect changes, parse the deployment sequence, ...) | `slingshot-pipelines/action-*` |
 | **Schemas** | JSON Schemas for editor validation of `info.yml` files | `slingshot-pipelines/jsonschemas` |
 

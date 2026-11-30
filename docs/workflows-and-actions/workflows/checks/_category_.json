@@ -1,0 +1,8 @@
+{
+  "label": "Checks",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "workflows-and-actions/workflows/checks/index"
+  }
+}
